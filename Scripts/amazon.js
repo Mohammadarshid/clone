@@ -51,12 +51,52 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${
+            product.id
+          }">
             Add to Cart
           </button>
         </div>
     `;
 });
 
-console.log(productsHTML);
+/*
+main idea of Javascript
+1.Save the data
+2.Generate the HTML
+3.Make it interactive
+
+*/
+// console.log(productsHTML);
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
+
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
+    // console.log(productId);
+
+    // console.log(productName);
+
+    //    check in ui product avilable  in the cart
+    //    if it  is in the cart   increase the  quantity
+    //      if it's  not in the  add it to the cart
+    let matchingItem;
+
+    Cart.forEach((item) => {
+      if (productId === item.productId) {
+        matchingItem = item;
+      }
+    });
+
+    if (matchingItem) {
+      matchingItem.quantity += 1;
+    } else {
+      Cart.push({
+        productId: productId,
+        quantity: 1,
+      });
+    }
+
+    console.log(Cart);
+  });
+});
