@@ -81,6 +81,9 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     //    if it  is in the cart   increase the  quantity
     //      if it's  not in the  add it to the cart
     let matchingItem;
+    //     calculate the quantity
+    //    2. Put the Quantity onthe Page
+    //    (Using the Dom)
 
     Cart.forEach((item) => {
       if (productId === item.productId) {
@@ -96,7 +99,13 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
         quantity: 1,
       });
     }
+    let cartQuantity = 0;
+    Cart.forEach((item) => {
+      cartQuantity += item.quantity;
+    });
 
-    console.log(Cart);
+    document.querySelector(".js-cart-quatity").innerHTML = cartQuantity;
+    // console.log(cartQuantity);
+    // console.log(Cart);
   });
 });
